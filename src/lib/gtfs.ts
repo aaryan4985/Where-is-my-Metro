@@ -1,6 +1,7 @@
 import { strFromU8, unzipSync } from 'fflate'
 
-export type DelhiMetroNetwork = { stations: string[]; fetchedAt: string }
+export type MetroStation = { name: string; latitude: number; longitude: number }
+export type DelhiMetroNetwork = { stations: string[]; stopLocations: MetroStation[]; fetchedAt: string }
 
 const DELHI_METRO_GTFS_URL =
   'https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/delhi/metro-india-metro.zip'
@@ -30,7 +31,16 @@ export async function getDelhiMetroNetwork(signal?: AbortSignal): Promise<DelhiM
   if (!stopsFile) throw new Error('GTFS data did not include stops.txt')
   const [header, ...rows] = readCsv(strFromU8(stopsFile))
   const nameIndex = header.indexOf('stop_name')
+  const latitudeIndex = header.indexOf('stop_lat')
+  const longitudeIndex = header.indexOf('stop_lon')
   if (nameIndex < 0) throw new Error('GTFS stops file has no stop_name field')
   const stations = [...new Set(rows.map(row => row[nameIndex]?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b))
-  return { stations, fetchedAt: new Date().toISOString() }
+  const seen = new Set<string>()
+  const stopLocations = rows.flatMap(row => {
+    const name = row[nameIndex]?.trim(), latitude = Number(row[latitudeIndex]), longitude = Number(row[longitudeIndex])
+    if (!name || !Number.isFinite(latitude) || !Number.isFinite(longitude) || seen.has(name)) return []
+    seen.add(name)
+    return [{ name, latitude, longitude }]
+  })
+  return { stations, stopLocations, fetchedAt: new Date().toISOString() }
 }
