@@ -1,4 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600&family=Space+Mono:wght@400;700&display=swap');
 @import 'tailwindcss';
-@theme { --font-ui: 'Manrope', sans-serif; --font-mono: 'Space Mono', monospace; --color-paper: #F7F5EF; --color-ink:#202329; --color-dilli:#3458D4; --color-metro:#F47745; --color-lime:#D8E66A; }
+@theme { --font-ui: 'Manrope', sans-serif; --font-mono: 'Space Mono', monospace; --font-devanagari: 'Noto Sans Devanagari', sans-serif; --color-paper: #F8F1DF; --color-ink:#202224; --color-dilli:#193B73; --color-metro:#DE673E; --color-lime:#E5D16B; }
 @layer base { *{@apply box-border} body{@apply m-0 bg-paper font-ui text-ink} button,input{@apply font-ui} }
